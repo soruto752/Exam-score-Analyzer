@@ -44,10 +44,9 @@
     <script>
       const maxMarks = 100;
 
-      let mathScore = 29;
-      let englishScore = 41;
-      let scienceScore = 54;
-      9(999(2));
+      let mathScore = 100;
+      let englishScore = 98;
+      let scienceScore = 95;
       let totalScore = mathScore + englishScore + scienceScore;
       let numSubjects = 3;
       let averageScore = totalScore / numSubjects;
@@ -89,27 +88,24 @@
       //   "'><strong>" +
       //   myComment +
       //   "</strong></p>";
-
       // report += "</div>";
 
-      let report = "<div class='report'>";
-      report += `<p>Math: <b>" + ${mathScore} + "</b>/100</p>`;
-      report += `<p>English: <b> + ${englishScore} + </b>/100</p>`;
-      report += `<p>Science: <b>" + ${scienceScore} + "</b>/100</p>`;
+      let report = "<div class ='report'>";
+      report += `<p>Math: <b>  ${mathScore}  </b>/100</p>`;
+      report += `<p>English: <b> ${englishScore} </b>/100</p>`;
+      report += `<p>Science: <b> ${scienceScore} </b>/100</p>`;
       report += "<hr>";
-      report += `<p>Total Marks: " + ${totalScore} + " (" + ${parity} + ")</p>`;
-      report += `<p>Average:  + ${averageScore}.toFixed(1) + </p>`;
-      report += `<p>Percentage:  + ${percentage}.toFixed(1) + %</p>`;
-      report += `<p>Highest Score: +  ${highestScore}  + </p>`;
-      report += `<p>Lowest Score:  + ${lowestScore} + </p> `;
-
+      report += `<p>Total Marks:  ${totalScore}  ( ${parity}  )</p>`;
+      report += ` <p>Average: ${averageScore.toFixed(1)}  </p>`;
+      report += `<p>Percentage:  ${percentage.toFixed(1)} %</p>`;
+      report += `<p>Highest Score:  ${highestScore}  </p>`;
+      report += `<p>Lowest Score:  ${lowestScore}  </p>`;
       report +=
         "<p class='" +
         commentClass +
         "'><strong>" +
         myComment +
         "</strong></p>";
-
       report += "</div>";
 
       document.getElementById("resultdisplay").innerHTML = report;
