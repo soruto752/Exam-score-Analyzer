@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <title>exam score analyzer and grade comment generator</title>
-
     <style>
       #resultdisplay {
         border: 5px solid blue;
@@ -31,6 +30,11 @@
       }
     </style>
   </head>
+  <form>
+    <input type="number" id="math-input" placeholder="math score" />
+    <input type="number" id="english-input" placeholder="eng score" />
+    <input type="number" id="science-input" placeholder="science score" />
+  </form>
   <body>
     <form></form>
     <h1>exam score analyzer & grade comment generator</h1>
@@ -42,78 +46,58 @@
       <p>English: <b>30</b>/100</p>
     </div>
     <script>
-      const maxMarks = 100;
+      function examroughwork() {
+        const maxMarks = 100;
+        let mathScore = document.getElementById("math-input").value;
+        let englishScore = document.getElementById("english-input").value;
+        let scienceScore = document.getElementById("science-input").value;
+        let totalScore = mathScore + englishScore + scienceScore;
+        let numSubjects = 3;
+        let averageScore = totalScore / numSubjects;
+        let percentage = (totalScore / (maxMarks * 3)) * 100;
+        let highestScore = Math.max(mathScore, englishScore, scienceScore);
+        let lowestScore = Math.min(mathScore, englishScore, scienceScore);
+        let parity = totalScore % 2 === 0 ? "Even" : "Odd";
 
-      let mathScore = 100;
-      let englishScore = 98;
-      let scienceScore = 95;
-      let totalScore = mathScore + englishScore + scienceScore;
-      let numSubjects = 3;
-      let averageScore = totalScore / numSubjects;
-      let percentage = (totalScore / (maxMarks * 3)) * 100;
-      let highestScore = Math.max(mathScore, englishScore, scienceScore);
-      let lowestScore = Math.min(mathScore, englishScore, scienceScore);
-      let parity = totalScore % 2 === 0 ? "Even" : "Odd";
+        let myComment;
+        let commentClass;
 
-      let myComment;
-      let commentClass;
+        if (averageScore >= 80) {
+          myComment = "Excellent! Keep it up!";
+          commentClass = "excellent";
+        } else if (averageScore >= 65) {
+          myComment = "Good effort! You can do even better.";
+          commentClass = "good";
+        } else {
+          myComment = "Needs more practice. Don't give up!";
+          commentClass = "needs-work";
+        }
 
-      if (averageScore >= 80) {
-        myComment = "Excellent! Keep it up!";
-        commentClass = "excellent";
-      } else if (averageScore >= 65) {
-        myComment = "Good effort! You can do even better.";
-        commentClass = "good";
-      } else {
-        myComment = "Needs more practice. Don't give up!";
-        commentClass = "needs-work";
+        let report = "<div class ='report'>";
+        report += `<p>Math: <b>  ${mathScore}  </b>/100</p>`;
+        report += `<p>English: <b> ${englishScore} </b>/100</p>`;
+        report += `<p>Science: <b> ${scienceScore} </b>/100</p>`;
+        report += "<hr>";
+        report += `<p>Total Marks:  ${totalScore}  ( ${parity}  )</p>`;
+        report += ` <p>Average: ${averageScore.toFixed(1)}  </p>`;
+        report += `<p>Percentage:  ${percentage.toFixed(1)} %</p>`;
+        report += `<p>Highest Score:  ${highestScore}  </p>`;
+        report += `<p>Lowest Score:  ${lowestScore}  </p>`;
+        report +=
+          "<p class='" +
+          commentClass +
+          "'><strong>" +
+          myComment +
+          "</strong></p>";
+        report += "</div>";
+
+        document.getElementById("resultdisplay").innerHTML = report;
       }
-
-      // let report = "<div class='report'>";
-
-      // report += "<h2>Exam Results</h2>";
-      // report += "<p>Math: <b>" + mathScore + "</b>/100</p>";
-      // report += "<p>English: <b>" + englishScore + "</b>/100</p>";
-      // report += "<p>Science: <b>" + scienceScore + "</b>/100</p>";
-      // report += "<hr>";
-      // report += "<p>Total Marks: " + totalScore + " (" + parity + ")</p>";
-      // report += "<p>Average: " + averageScore.toFixed(1) + "</p>";
-      // report += "<p>Percentage: " + percentage.toFixed(1) + "%</p>";
-      // report += "<p>Highest Score: " + highestScore + "</p>";
-      // report += "<p>Lowest Score: " + lowestScore + "</p>";
-
-      // report +=
-      //   "<p class='" +
-      //   commentClass +
-      //   "'><strong>" +
-      //   myComment +
-      //   "</strong></p>";
-      // report += "</div>";
-
-      let report = "<div class ='report'>";
-      report += `<p>Math: <b>  ${mathScore}  </b>/100</p>`;
-      report += `<p>English: <b> ${englishScore} </b>/100</p>`;
-      report += `<p>Science: <b> ${scienceScore} </b>/100</p>`;
-      report += "<hr>";
-      report += `<p>Total Marks:  ${totalScore}  ( ${parity}  )</p>`;
-      report += ` <p>Average: ${averageScore.toFixed(1)}  </p>`;
-      report += `<p>Percentage:  ${percentage.toFixed(1)} %</p>`;
-      report += `<p>Highest Score:  ${highestScore}  </p>`;
-      report += `<p>Lowest Score:  ${lowestScore}  </p>`;
-      report +=
-        "<p class='" +
-        commentClass +
-        "'><strong>" +
-        myComment +
-        "</strong></p>";
-      report += "</div>";
-
-      document.getElementById("resultdisplay").innerHTML = report;
     </script>
     <div>
       <button
         style="background-color: orange; color: white"
-        onclick="examcalculator()"
+        onclick="examroughwork()"
       >
         total score
       </button>
